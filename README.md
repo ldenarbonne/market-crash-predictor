@@ -130,3 +130,16 @@ Laurent Motais de Narbonne - [LinkedIn](https://www.linkedin.com/in/laurent-mota
 [Publications](https://ldenarbonne.github.io/)
 
 MIT License.
+
+## Small rolling LPPLS benchmark
+
+Run `python benchmark_lppls.py` from the project root. The script changes
+only the endpoint step (5 vs 10 observations) on a seeded synthetic series.
+It checks the confidence indicators and median critical dates at shared
+endpoints, including the final date. A coarser step skips observations,
+so a shorter runtime does not imply equal coverage or predictive skill.
+
+Each case checks repeated outputs against a warm-up and reports median wall
+and process CPU times over three runs. Peak Python allocations are measured
+separately with `tracemalloc` and exclude some native memory. Compare runs
+on the same machine. No market data download is required.
